@@ -1,0 +1,122 @@
+{
+ "v": 1,
+ "files": {
+  "qwen_0.6b_ace15.safetensors": {
+   "dir": "text_encoders",
+   "skills": [
+    "music-sfx"
+   ],
+   "loaders": [
+    "DualCLIPLoader.clip_name1"
+   ],
+   "license": "apache-2.0 (from the Hugging Face model card; confirm before commercial use)",
+   "repo": "Comfy-Org/ACE-Step-1.5",
+   "path": "split_files/text_encoders/qwen_0.6b_ace15.safetensors",
+   "revision": "371bb1680f8c88d8c1083f6ffb6330d3d55bff76",
+   "bytes": 1191588248,
+   "gated": false,
+   "url": "https://huggingface.co/Comfy-Org/ACE-Step-1.5/resolve/371bb1680f8c88d8c1083f6ffb6330d3d55bff76/split_files/text_encoders/qwen_0.6b_ace15.safetensors"
+  },
+  "flux2-vae.safetensors": {
+   "dir": "vae",
+   "skills": [
+    "flux3-klein-stills",
+    "relighting"
+   ],
+   "loaders": [
+    "VAELoader.vae_name"
+   ],
+   "license": "apache-2.0 (from the Hugging Face model card; confirm before commercial use)",
+   "repo": "Comfy-Org/Flux-2-Klein-4B",
+   "path": "split_files/vae/flux2-vae.safetensors",
+   "revision": "5b3abca5c0dc1ecd4eaf3340868d09063fc1c965",
+   "bytes": 336211292,
+   "gated": false,
+   "url": "https://huggingface.co/Comfy-Org/Flux-2-Klein-4B/resolve/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965/split_files/vae/flux2-vae.safetensors"
+  },
+  "qwen_4b_ace15.safetensors": {
+   "dir": "text_encoders",
+   "skills": [
+    "music-sfx"
+   ],
+   "loaders": [
+    "DualCLIPLoader.clip_name2"
+   ],
+   "license": "apache-2.0 (from the Hugging Face model card; confirm before commercial use)",
+   "repo": "Comfy-Org/ACE-Step-1.5",
+   "path": "split_files/text_encoders/qwen_4b_ace15.safetensors",
+   "revision": "371bb1680f8c88d8c1083f6ffb6330d3d55bff76",
+   "bytes": 8379154232,
+   "gated": false,
+   "url": "https://huggingface.co/Comfy-Org/ACE-Step-1.5/resolve/371bb1680f8c88d8c1083f6ffb6330d3d55bff76/split_files/text_encoders/qwen_4b_ace15.safetensors"
+  },
+  "flux-2-klein-4b-fp8.safetensors": {
+   "dir": "diffusion_models",
+   "skills": [
+    "flux3-klein-stills"
+   ],
+   "loaders": [
+    "UNETLoader.unet_name"
+   ],
+   "license": "apache-2.0 (from the Hugging Face model card; confirm before commercial use)",
+   "repo": "black-forest-labs/FLUX.2-klein-4b-fp8",
+   "path": "flux-2-klein-4b-fp8.safetensors",
+   "revision": "5b4408e59397a4a37ccb46afe426d8ed86379441",
+   "bytes": 4070624520,
+   "gated": false,
+   "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8/resolve/5b4408e59397a4a37ccb46afe426d8ed86379441/flux-2-klein-4b-fp8.safetensors"
+  },
+  "acestep_v1.5_xl_turbo_bf16.safetensors": {
+   "dir": "diffusion_models",
+   "skills": [
+    "music-sfx"
+   ],
+   "loaders": [
+    "UNETLoader.unet_name"
+   ],
+   "license": "apache-2.0 (from the Hugging Face model card; confirm before commercial use)",
+   "repo": "Comfy-Org/ACE-Step-1.5",
+   "path": "split_files/diffusion_models/acestep_v1.5_xl_turbo_bf16.safetensors",
+   "revision": "371bb1680f8c88d8c1083f6ffb6330d3d55bff76",
+   "bytes": 9974719892,
+   "gated": false,
+   "url": "https://huggingface.co/Comfy-Org/ACE-Step-1.5/resolve/371bb1680f8c88d8c1083f6ffb6330d3d55bff76/split_files/diffusion_models/acestep_v1.5_xl_turbo_bf16.safetensors"
+  },
+  "qwen_3_4b_fp8_mixed.safetensors": {
+   "dir": "text_encoders",
+   "skills": [
+    "flux3-klein-stills",
+    "relighting"
+   ],
+   "loaders": [
+    "CLIPLoader.clip_name"
+   ],
+   "license": "Apache-2.0 (Qwen3 4B; confirm on the model card)",
+   "url": null,
+   "resolve": {
+    "repos": [
+     "Comfy-Org/Flux-2-Klein-4B",
+     "Comfy-Org/flux2-klein",
+     "Comfy-Org/z_image_turbo"
+    ],
+    "prefix": "qwen_3_4b"
+   }
+  },
+  "ace_1.5_vae.safetensors": {
+   "dir": "vae",
+   "skills": [
+    "music-sfx"
+   ],
+   "loaders": [
+    "VAELoader.vae_name"
+   ],
+   "license": "apache-2.0 (from the Hugging Face model card; confirm before commercial use)",
+   "repo": "Comfy-Org/ACE-Step-1.5",
+   "path": "split_files/vae/ace_1.5_vae.safetensors",
+   "revision": "371bb1680f8c88d8c1083f6ffb6330d3d55bff76",
+   "bytes": 337431732,
+   "gated": false,
+   "url": "https://huggingface.co/Comfy-Org/ACE-Step-1.5/resolve/371bb1680f8c88d8c1083f6ffb6330d3d55bff76/split_files/vae/ace_1.5_vae.safetensors"
+  }
+ }
+}

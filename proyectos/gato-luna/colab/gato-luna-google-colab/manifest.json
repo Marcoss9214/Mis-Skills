@@ -1,0 +1,261 @@
+{
+ "schema_version": "1.0",
+ "created": "2026-12-16T12:00:00",
+ "id": "gato-luna",
+ "brief": {
+  "prompt": "Un gato astronauta que llega a la Luna",
+  "kind": "story",
+  "length_s": 16,
+  "aspect": "16:9",
+  "fps": 24,
+  "style": "cinematic 35mm film still, deep black space, warm orange accents, whimsical",
+  "audio": {
+   "narration": true,
+   "music": true,
+   "sfx": false,
+   "lip_sync": false,
+   "music_file": null,
+   "language": "es"
+  },
+  "captions": "sidecar",
+  "deliverables": [
+   "16:9"
+  ],
+  "commercial_use": false,
+  "defaults_used": [
+   "aspect 16:9",
+   "fps 24",
+   "captions sidecar",
+   "16 s / 4 planos (prueba en Colab gratis)",
+   "sin SFX para ahorrar tiempo",
+   "solo 16:9"
+  ]
+ },
+ "target": {
+  "kind": "google_colab",
+  "url": "package",
+  "gpu": "T4",
+  "vram_gb": 16,
+  "budget": {
+   "max_gpu_minutes": 60,
+   "max_credits": 0,
+   "credit_unit": "Google Colab compute units (free tier)",
+   "deadline_minutes": 120
+  }
+ },
+ "tier": "draft",
+ "tier_reason": "Colab gratis: T4 de 16 GB solo da para draft",
+ "caps": {
+  "still_retries": 1,
+  "still_variants": 1,
+  "video_retries": 0,
+  "continuity_regens": 0,
+  "max_renders": 16,
+  "max_gpu_minutes": 60,
+  "pass_mean": 3.0,
+  "pass_min": 2
+ },
+ "gates": {
+  "bible": "auto",
+  "plan": "human",
+  "spend": "human",
+  "final": "auto"
+ },
+ "stages": {
+  "intake": "done",
+  "preflight": "pending",
+  "bible": "done",
+  "plan": "pending",
+  "stills": "pending",
+  "video": "pending",
+  "continuity": "pending",
+  "audio": "pending",
+  "post": "pending",
+  "assembly": "pending",
+  "critique": "pending"
+ },
+ "bible": {
+  "path": "proyectos/gato-luna/bible.md",
+  "logline": "Un pequeño gato astronauta cruza el espacio y deja la primera huella de pata en la Luna.",
+  "cast": [
+   {
+    "id": "miso",
+    "descriptor": "Miso, a small orange tabby cat with white chest and white paws, big round green eyes, wearing a white retro astronaut spacesuit with orange shoulder patches and a clear round glass helmet",
+    "ref_image": null,
+    "seed": null
+   }
+  ],
+  "style": "cinematic 35mm, black space, orange accents",
+  "lut": null,
+  "voice": "narrador cálido y tranquilo, español"
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "beat": "viaje",
+   "start_s": 0.0,
+   "duration_s": 4,
+   "type": "establishing",
+   "framing": "wide",
+   "camera": "slow push-in",
+   "cast": [],
+   "location": "space",
+   "narration": "Miso siempre soñó con tocar la Luna.",
+   "sfx": null,
+   "chain_from": null,
+   "transition_in": "cut",
+   "still": {
+    "route": "still.flux2_4b",
+    "status": "pending",
+    "prompt": "Cinematic 35mm film still, soft rim light, deep black space, warm orange accents. Wide shot of a small white retro rocket capsule drifting through deep black space, the bright grey Moon large at frame right, the blue Earth small at frame left, stars scattered.",
+    "seed": null
+   },
+   "video": {
+    "route": "video.i2v",
+    "status": "pending",
+    "prompt": "Slow push-in toward the Moon; the capsule drifts gently; stars twinkle.",
+    "seed": null
+   },
+   "status": "pending"
+  },
+  {
+   "id": "s02",
+   "beat": "llegada",
+   "start_s": 4.0,
+   "duration_s": 4,
+   "type": "character",
+   "framing": "medium close-up",
+   "camera": "static locked-off",
+   "cast": [
+    "miso"
+   ],
+   "location": "capsule",
+   "narration": "Hoy, por fin, está a punto de llegar.",
+   "sfx": null,
+   "chain_from": null,
+   "transition_in": "cut",
+   "still": {
+    "route": "still.flux2_4b",
+    "status": "pending",
+    "prompt": "Cinematic 35mm film still, soft rim light, deep black space, warm orange accents. Medium close-up of Miso, a small orange tabby cat with white chest and white paws, big round green eyes, wearing a white retro astronaut spacesuit with orange shoulder patches and a clear round glass helmet, sitting inside a cramped retro space capsule, looking out a round window at the glowing Moon, blinking control panel lights reflecting on the helmet glass.",
+    "seed": null
+   },
+   "video": {
+    "route": "video.i2v",
+    "status": "pending",
+    "prompt": "Static camera. The cat's ears twitch and its eyes widen; panel lights blink softly.",
+    "seed": null,
+    "params": {
+     "strength1": 1.0
+    }
+   },
+   "status": "pending"
+  },
+  {
+   "id": "s03",
+   "beat": "primer paso",
+   "start_s": 8.0,
+   "duration_s": 4,
+   "type": "insert",
+   "framing": "close-up",
+   "camera": "static locked-off",
+   "cast": [
+    "miso"
+   ],
+   "location": "moon",
+   "narration": "Un pequeño paso para un gato.",
+   "sfx": null,
+   "chain_from": null,
+   "transition_in": "cut",
+   "still": {
+    "route": "still.flux2_4b",
+    "status": "pending",
+    "prompt": "Cinematic 35mm film still, soft rim light, deep black space, warm orange accents. Close-up at ground level of a white astronaut boot shaped like a cat paw pressing into fine grey lunar dust, leaving a paw print, a small dust puff rising, black sky behind.",
+    "seed": null
+   },
+   "video": {
+    "route": "video.i2v",
+    "status": "pending",
+    "prompt": "Static camera. The paw presses down into the dust and lifts, leaving a clear paw print; dust drifts slowly.",
+    "seed": null,
+    "params": {
+     "strength1": 1.0
+    }
+   },
+   "status": "pending"
+  },
+  {
+   "id": "s04",
+   "beat": "triunfo",
+   "start_s": 12.0,
+   "duration_s": 4,
+   "type": "establishing",
+   "framing": "wide",
+   "camera": "slow crane up",
+   "cast": [
+    "miso"
+   ],
+   "location": "moon",
+   "narration": "Y un gran salto para todos los gatos.",
+   "sfx": null,
+   "chain_from": null,
+   "transition_in": "cut",
+   "still": {
+    "route": "still.flux2_4b",
+    "status": "pending",
+    "prompt": "Cinematic 35mm film still, soft rim light, deep black space, warm orange accents. Wide shot of Miso, a small orange tabby cat with white chest and white paws, big round green eyes, wearing a white retro astronaut spacesuit with orange shoulder patches and a clear round glass helmet, standing proudly on the grey cratered lunar surface beside a small orange flag with a paw print, the blue Earth rising in the black sky behind.",
+    "seed": null
+   },
+   "video": {
+    "route": "video.i2v",
+    "status": "pending",
+    "prompt": "Slow crane up; the cat looks up at the Earth; the flag stays still; dust settles.",
+    "seed": null
+   },
+   "status": "pending"
+  }
+ ],
+ "audio": {
+  "voiceover": {
+   "route": "audio.voice",
+   "status": "pending",
+   "params": {
+    "language": "es"
+   },
+   "seed": 7
+  },
+  "music": {
+   "route": "audio.music",
+   "status": "pending",
+   "params": {
+    "tags": "gentle orchestral, music box and soft strings, 80 bpm, wonder, hopeful, cinematic, no vocals",
+    "lyrics": "[instrumental]",
+    "duration": 18
+   }
+  },
+  "sfx": []
+ },
+ "post": [],
+ "assembly": {
+  "status": "pending",
+  "xfade": 0.3,
+  "beats_file": null,
+  "captions": "sidecar",
+  "exports": [
+   {
+    "aspect": "16:9",
+    "method": "crop",
+    "file": null
+   }
+  ],
+  "output": null
+ },
+ "cost": {
+  "renders": 0,
+  "estimate_gpu_minutes": null,
+  "actual_gpu_minutes": 0,
+  "rates_s_per_render": {},
+  "rates_note": "unverified assumptions"
+ },
+ "log": []
+}

@@ -1,0 +1,49 @@
+{
+ "1": {
+  "class_type": "FL_ChatterboxMultilingualTTS",
+  "inputs": {
+   "text": "Miso siempre so\u00f1\u00f3 con tocar la Luna. Hoy, por fin, est\u00e1 a punto de llegar. Un peque\u00f1o paso para un gato. Y un gran salto para todos los gatos.",
+   "language": "Spanish (es)",
+   "exaggeration": 0.4,
+   "cfg_weight": 0.5,
+   "temperature": 0.8,
+   "repetition_penalty": 2,
+   "min_p": 0.05,
+   "top_p": 1,
+   "seed": 7,
+   "use_cpu": false,
+   "keep_model_loaded": false
+  },
+  "_meta": {
+   "title": "Speech"
+  }
+ },
+ "3": {
+  "class_type": "SaveAudioMP3",
+  "inputs": {
+   "audio": [
+    "5",
+    0
+   ],
+   "filename_prefix": "audio/rosesfield-voice",
+   "quality": "V0"
+  },
+  "_meta": {
+   "title": "Audio"
+  }
+ },
+ "5": {
+  "class_type": "TrimAudioDuration",
+  "inputs": {
+   "audio": [
+    "1",
+    0
+   ],
+   "start_index": 0,
+   "duration": 19.0
+  },
+  "_meta": {
+   "title": "Speech at the script's length"
+  }
+ }
+}

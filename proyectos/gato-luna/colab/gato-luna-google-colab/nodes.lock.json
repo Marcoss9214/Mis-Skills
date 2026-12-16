@@ -1,0 +1,10 @@
+{
+ "comfyui": {
+  "repo": "https://github.com/comfyanonymous/ComfyUI",
+  "commit": "b5a432157de6b8884f81104cd02926adf4d597e4"
+ },
+ "packs": {
+  "https://github.com/filliptm/ComfyUI_Fill-ChatterBox": "f7d7a16187430abcaf91a3039b9c83aa9960816a"
+ },
+ "bundled": []
+}
