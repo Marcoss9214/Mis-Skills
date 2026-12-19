@@ -6,21 +6,24 @@ Suscripción in-app en Google Play y App Store,pagos,must,yes,no,
 Restaurar compras y gestionar suscripción,pagos,must,yes,no,quejas de cobros en reseñas: hacerlo muy claro
 Pegar texto de una conversación para analizar,análisis,must,yes,no,
 Informe: resumen y banderas rojas,análisis,must,yes,no,
-Informe: tácticas de manipulación detectadas con la cita exacta,análisis,must,yes,no,enfoque protector: manipulación que te aplican a ti
-Sugerencias de respuesta,análisis,must,yes,no,respuestas honestas y asertivas
+Informe: tácticas de manipulación detectadas con la cita exacta,análisis,must,yes,no,
+Sugerencias de respuesta para responder con precisión,análisis,must,yes,no,
 Borrar todos mis datos,privacidad,must,yes,no,Play dice que permite pedir el borrado
 Subir capturas de chat con OCR,análisis,should,unknown,no,no confirmado en fuentes públicas
 Personas seguidas (alta de persona y tipo de relación),tracker,should,yes,no,Relationship Tracker
 Historial de análisis por persona,tracker,should,yes,no,
 Tendencia emocional en el tiempo (gráfico),tracker,should,yes,no,
 Predicción de riesgo de conflicto,análisis,should,yes,no,
+Perfil de personalidad y patrones ocultos de la otra persona,análisis,must,yes,no,
+Mapa de dinámica de poder (quién cede y quién lleva la conversación),análisis,should,yes,no,descriptivo
+Consejos de influencia y persuasión para conseguir lo que quieres,análisis,should,yes,no,persuasión legítima: negociación encuadre y comunicación asertiva
+Estética y tono de marca dark psychology,marca,should,yes,no,mismo estilo con marca propia
 Chat con coach sobre la situación,coach,should,yes,no,"personalized advice"; forma exacta sin confirmar
-Recursos de ayuda ante violencia o autolesión,seguridad,should,no,no,añadido nuestro; no consta en la original
+Recursos de ayuda ante violencia o autolesión,seguridad,should,no,no,añadido mínimo de seguridad; no cambia la experiencia
 Varios idiomas,general,could,unknown,no,
 Valorar un análisis (feedback),análisis,could,yes,no,Google Sites menciona feedback de comportamiento
-Prueba gratis o análisis gratis limitados,pagos,could,no,no,añadido nuestro; las reseñas se quejan de que no hay opción gratis
 Planes mensual y trimestral,pagos,could,yes,no,aparecen en la ficha antigua (DO)
-Identificar puntos débiles psicológicos del otro,análisis,skip,yes,skip,sirve para manipular a otra persona; no se reconstruye
-Estrategias para cambiar la dinámica de poder a tu favor,análisis,skip,yes,skip,mismo motivo; se reemplaza por respuestas honestas
+Identificar puntos débiles psicológicos del otro para explotarlos,análisis,skip,yes,skip,no se reconstruye: sirve para manipular a una persona concreta
+Tácticas de manipulación para controlar a la otra persona,análisis,skip,yes,skip,mismo motivo; cubierto por consejos de persuasión legítima
 Marca nombre textos e iconos de Influence AI,marca,skip,yes,skip,propiedad de la original; /replica-brand crea los nuestros
 Prompts y datos internos de la original,análisis,skip,yes,skip,no son públicos; se escriben desde cero

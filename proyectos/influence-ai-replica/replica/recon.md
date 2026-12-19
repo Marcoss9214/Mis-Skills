@@ -1,9 +1,10 @@
 # Recon map: Influence AI (Android, también iOS)
 
-Alcance propuesto (pendiente de tu sí): el núcleo de **análisis de conversaciones** con enfoque
-**protector**: pegar o subir una conversación, recibir un informe (señales de alerta, tácticas de
-manipulación que *te* están aplicando, patrones de comunicación, riesgo de conflicto) y sugerencias
-de respuesta sanas. Más un seguimiento de cada relación en el tiempo.
+Alcance: fiel a la original. Análisis de conversaciones (banderas rojas, tácticas de manipulación,
+perfil de personalidad y patrones ocultos, dinámica de poder, riesgo de conflicto), sugerencias de
+respuesta, consejos de influencia y persuasión, Relationship Tracker, coach y paywall. Misma estética
+y tono "dark psychology" con marca propia. Única excepción: no se generan puntos débiles ni tácticas
+para manipular o controlar a una persona concreta (ver Fuera de alcance).
 Para: un producto propio para vender (app móvil de suscripción).
 Fecha: 2026-12-19
 
@@ -46,7 +47,7 @@ responder. Lo que se paga es el análisis ilimitado + el seguimiento de la relac
 | S03 | Inicio / lista de personas | pestaña principal | ver las relaciones seguidas | lista de tarjetas de persona, botón "+", último análisis | vacío, lleno |
 | S04 | Crear persona | "+" en S03 | dar de alta a alguien a seguir | nombre, tipo de relación, notas | validación |
 | S05 | Nuevo análisis (entrada) | botón principal / dentro de una persona | introducir la conversación | área de texto para pegar, subir capturas (OCR) *(sin confirmar)*, quién es quién | vacío, texto demasiado corto, procesando |
-| S06 | Informe de análisis | tras S05 | el resultado | resumen, banderas rojas, tácticas detectadas con cita, patrones de comunicación, riesgo de conflicto, puntuación | cargando, lleno, error IA, bloqueado por paywall |
+| S06 | Informe de análisis | tras S05 | el resultado | resumen, banderas rojas, tácticas detectadas con cita, perfil de personalidad, mapa de dinámica de poder, riesgo de conflicto, consejos de influencia, puntuación | cargando, lleno, error IA, bloqueado por paywall |
 | S07 | Sugerencias de respuesta | desde S06 | qué contestar | 2-3 respuestas con tono, copiar, regenerar | cargando, lleno |
 | S08 | Detalle de persona / Relationship Tracker | tocar persona en S03 | evolución en el tiempo | línea de tiempo de análisis, gráfico de tendencia emocional, patrones recurrentes | 1 análisis, varios |
 | S09 | Chat con el "coach" | pestaña o desde S06 | preguntas libres sobre la situación | chat, mensajes, sugerencias rápidas | vacío, escribiendo, error |
@@ -135,15 +136,15 @@ User 1-1 Subscription, Analysis 1-n Feedback.
 
 ## Matriz de funciones
 
-Ver `features.csv`. Must: 10, should: 7, could: 4, skip: 4.
+Ver `features.csv`. Must: 11, should: 10, could: 3, skip: 4.
 
 ## Fuera de alcance (no se puede o no se debe clonar)
 
-- **"Puntos débiles psicológicos" del otro y "cambiar la dinámica de poder a tu favor".** La app
-  original se vende con "dark psychology". Esa parte sirve para manipular a otra persona (sobre todo
-  a una pareja) y no la reconstruimos. El clon la cambia por lo contrario: detectar manipulación
-  dirigida **a ti** y proponer respuestas honestas. Esto además es justo el hueco que señalan las
-  reseñas críticas ("va a arruinar tu relación").
+- **Explotar los "puntos débiles psicológicos" de una persona concreta y darle tácticas para controlarla.**
+  Es lo único que no se reconstruye: sería una herramienta de manipulación (sobre todo de parejas).
+  El resto del posicionamiento se mantiene: perfil psicológico, dinámica de poder descriptiva y consejos
+  de influencia y persuasión legítimos (negociación, encuadre, asertividad) para que el usuario consiga
+  lo que quiere.
 - **Su marca, nombre, textos, iconos e ilustraciones.** Se reescribe todo (lo hace `/replica-brand`).
 - **Sus prompts y modelos internos.** Se escriben prompts propios.
 - **Sus datos de usuarios y feedback acumulado.**
