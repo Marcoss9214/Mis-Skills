@@ -1,0 +1,26 @@
+feature,area,priority,original,clone,notes
+Onboarding con quiz de objetivo,onboarding,must,yes,no,inferido de app de suscripción típica; confirmar con tu cuenta
+Registro e inicio de sesión (email / Google / Apple),onboarding,must,yes,no,
+Paywall con planes semanal y anual,pagos,must,yes,no,App Store US: semanal 6.99 / anual 44.99 / anual completo 69.99 USD
+Suscripción in-app en Google Play y App Store,pagos,must,yes,no,
+Restaurar compras y gestionar suscripción,pagos,must,yes,no,quejas de cobros en reseñas: hacerlo muy claro
+Pegar texto de una conversación para analizar,análisis,must,yes,no,
+Informe: resumen y banderas rojas,análisis,must,yes,no,
+Informe: tácticas de manipulación detectadas con la cita exacta,análisis,must,yes,no,enfoque protector: manipulación que te aplican a ti
+Sugerencias de respuesta,análisis,must,yes,no,respuestas honestas y asertivas
+Borrar todos mis datos,privacidad,must,yes,no,Play dice que permite pedir el borrado
+Subir capturas de chat con OCR,análisis,should,unknown,no,no confirmado en fuentes públicas
+Personas seguidas (alta de persona y tipo de relación),tracker,should,yes,no,Relationship Tracker
+Historial de análisis por persona,tracker,should,yes,no,
+Tendencia emocional en el tiempo (gráfico),tracker,should,yes,no,
+Predicción de riesgo de conflicto,análisis,should,yes,no,
+Chat con coach sobre la situación,coach,should,yes,no,"personalized advice"; forma exacta sin confirmar
+Recursos de ayuda ante violencia o autolesión,seguridad,should,no,no,añadido nuestro; no consta en la original
+Varios idiomas,general,could,unknown,no,
+Valorar un análisis (feedback),análisis,could,yes,no,Google Sites menciona feedback de comportamiento
+Prueba gratis o análisis gratis limitados,pagos,could,no,no,añadido nuestro; las reseñas se quejan de que no hay opción gratis
+Planes mensual y trimestral,pagos,could,yes,no,aparecen en la ficha antigua (DO)
+Identificar puntos débiles psicológicos del otro,análisis,skip,yes,skip,sirve para manipular a otra persona; no se reconstruye
+Estrategias para cambiar la dinámica de poder a tu favor,análisis,skip,yes,skip,mismo motivo; se reemplaza por respuestas honestas
+Marca nombre textos e iconos de Influence AI,marca,skip,yes,skip,propiedad de la original; /replica-brand crea los nuestros
+Prompts y datos internos de la original,análisis,skip,yes,skip,no son públicos; se escriben desde cero
