@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palacio de la memoria</title>
+<meta name="claude:search" content="Un pueblo en 3D al atardecer que se recorre en primera persona, con siete edificios (casa, biblioteca, templo, taller, observatorio, torre y café) y una plaza con fuente. Dentro de cada edificio hay pedestales numerados donde se guardan recuerdos con título, notas y color, para usar el método de loci o palacio de la memoria. Incluye lista de lugares, recorrido en orden, modo de práctica que oculta los textos y copia de seguridad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ui:rgba(24,19,40,.88);--ui2:rgba(255,255,255,.08);--ink:#f6efe4;--mut:#b9b0c8;--acc:#ff7a59;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#24306b;color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+button,input,textarea{font:inherit;color:inherit}
+button{background:var(--ui2);border:1px solid rgba(255,255,255,.14);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{background:rgba(255,255,255,.16)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pri{background:var(--acc);border-color:var(--acc);color:#1d1226;font-weight:600}
+.pri:hover{background:#ff9374}
+input,textarea{font-size:16px;width:100%;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:10px 12px}
+textarea{resize:vertical}
+kbd{font:600 13px Inter,sans-serif;background:rgba(255,255,255,.12);border-radius:6px;padding:1px 7px}
+
+#place{position:fixed;top:182px;left:12px;font:22px Marcellus,serif;background:var(--ui);padding:6px 18px;border-radius:999px;pointer-events:none;white-space:nowrap}
+#cross{position:fixed;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.35);pointer-events:none}
+#map{position:fixed;left:12px;top:12px;width:160px;height:160px;border-radius:14px;background:var(--ui);pointer-events:none}
+#bar{position:fixed;right:12px;top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 190px)}
+#toast{z-index:4}
+#bar button{background:var(--ui)}
+#bar button[aria-pressed=true]{background:var(--acc);color:#1d1226}
+#card{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:min(440px,calc(100% - 24px));text-align:left;background:var(--ui);border-color:rgba(255,255,255,.2);border-radius:16px;padding:12px 16px;display:block}
+#card small{color:var(--mut);display:block;font-size:13px}
+#card b{font:21px Marcellus,serif;display:block;margin:2px 0}
+#card p{margin:4px 0 0;color:#e6dfd2;white-space:pre-wrap;max-height:7.5em;overflow:hidden}
+#card .hint{margin-top:8px;color:var(--acc);font-weight:600;font-size:13px}
+#toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:var(--acc);color:#1d1226;font-weight:600;padding:8px 16px;border-radius:999px;pointer-events:none;transition:opacity .3s}
+
+#panel{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:rgba(20,16,34,.95);display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.4)}
+#panel header{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 10px}
+#panel h2{font-size:32px}
+#q{margin:0 16px 10px;width:auto}
+#list{flex:1;overflow-y:auto;padding:0 16px 16px}
+#panel footer{padding:12px 16px;border-top:1px solid rgba(255,255,255,.1);display:flex;gap:8px;flex-wrap:wrap}
+.ph{display:flex;align-items:center;gap:10px;margin:16px 0 6px}
+.ph input{font:20px Marcellus,serif;padding:6px 10px;background:transparent;border-color:transparent}
+.ph input:hover{border-color:rgba(255,255,255,.18)}
+.ph span{color:var(--mut);font-size:13px;white-space:nowrap}
+.row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-radius:8px;padding:6px 8px;min-height:40px}
+.row i{color:var(--mut);font-style:normal}
+.row .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.3)}
+.empty{color:var(--mut);padding:20px 4px}
+
+.modal{position:fixed;inset:0;background:rgba(10,8,20,.55);display:grid;place-items:center;padding:16px;z-index:5}
+.modal form,.modal .box{width:min(480px,100%);background:#1d1730;border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:20px;display:grid;gap:12px;max-height:100%;overflow:auto}
+.modal h2{font-size:30px}
+.modal label{display:grid;gap:4px;color:var(--mut);font-size:14px}
+#sw{display:flex;gap:8px;flex-wrap:wrap}
+#sw button{width:44px;padding:0;border-radius:50%;border:3px solid transparent}
+#sw button[aria-pressed=true]{border-color:#fff}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts span{flex:1}
+#io-msg{color:var(--mut);font-size:13px;min-height:1.2em}
+
+#intro{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:linear-gradient(180deg,rgba(36,48,107,.55),rgba(243,178,141,.35));z-index:6}
+#intro .box{width:min(560px,100%);background:rgba(24,19,40,.92);border-radius:22px;padding:28px;display:grid;gap:14px}
+#intro h1{font-size:clamp(34px,6vw,52px)}
+#intro p{margin:0;color:#e6dfd2;font-size:16px}
+#intro ul{margin:0;padding-left:18px;color:var(--mut);display:grid;gap:4px}
+#intro .pri{justify-self:start;padding:0 28px;font-size:17px}
+@media(max-width:600px){#map{width:110px;height:110px}#bar{max-width:calc(100% - 136px)}#bar .wide{display:none}#place{top:132px;font-size:18px}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Pueblo en 3D"></canvas>
+<div id="cross"></div>
+<canvas id="map" width="320" height="320" aria-hidden="true"></canvas>
+<div id="place">Plaza</div>
+<nav id="bar">
+  <button id="prev" class="wide" title="Recuerdo anterior (B)">◀ Anterior</button>
+  <button id="next" title="Siguiente recuerdo (N)">Siguiente ▶</button>
+  <button id="hide" aria-pressed="false" title="Ocultar textos para practicar (H)">Practicar</button>
+  <button id="open">Lugares</button>
+</nav>
+<button id="card" hidden></button>
+<div id="toast" style="opacity:0"></div>
+
+<aside id="panel" hidden>
+  <header><h2>Lugares</h2><button id="pclose" aria-label="Cerrar">✕</button></header>
+  <input id="q" type="search" placeholder="Buscar en tus recuerdos…" aria-label="Buscar">
+  <div id="list"></div>
+  <footer><button id="exp">Copia de seguridad</button></footer>
+</aside>
+
+<div id="ed" class="modal" hidden>
+  <form id="edf">
+    <small id="ed-s" style="color:var(--mut)"></small>
+    <h2 id="ed-h">Nuevo recuerdo</h2>
+    <label>Título<input id="ed-t" maxlength="80" autocomplete="off"></label>
+    <label>Notas<textarea id="ed-n" rows="5"></textarea></label>
+    <div id="sw" role="group" aria-label="Color"></div>
+    <div class="acts"><button type="button" id="ed-del">Borrar</button><span></span><button type="button" id="ed-x">Cancelar</button><button class="pri">Guardar</button></div>
+  </form>
+</div>
+
+<div id="io" class="modal" hidden>
+  <div class="box">
+    <h2>Copia de seguridad</h2>
+    <p style="margin:0;color:var(--mut)">Tus recuerdos se guardan en este navegador. Copia este texto para conservarlos o llevarlos a otro dispositivo; pega uno aquí y pulsa Importar para recuperarlos.</p>
+    <textarea id="io-t" rows="8" spellcheck="false"></textarea>
+    <div id="io-msg"></div>
+    <div class="acts"><button id="io-copy" class="pri">Copiar</button><button id="io-imp">Importar</button><span></span><button id="io-wipe">Borrar todo</button><button id="io-x">Cerrar</button></div>
+  </div>
+</div>
+
+<div id="intro">
+  <div class="box">
+    <h1>Palacio de la memoria</h1>
+    <p>Un pueblo con siete edificios y una plaza: 55 pedestales donde dejar lo que quieras recordar. Recorre siempre la misma ruta y tus recuerdos aparecerán en orden.</p>
+    <ul>
+      <li><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> caminar · <kbd>Mayús</kbd> correr</li>
+      <li>Ratón para mirar: clic para capturarlo, <kbd>Esc</kbd> para soltarlo (o arrastra)</li>
+      <li><kbd>E</kbd> o clic frente a un pedestal: guardar o ver un recuerdo</li>
+      <li><kbd>M</kbd> lugares · <kbd>N</kbd> / <kbd>B</kbd> siguiente / anterior · <kbd>H</kbd> practicar sin textos</li>
+      <li>Móvil: arrastra a la izquierda para caminar y a la derecha para mirar</li>
+    </ul>
+    <button id="enter" class="pri">Entrar</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const trunc=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
+const COLORS=['#ff7a59','#ffd166','#6ee7b7','#60a5fa','#c084fc','#f472b6','#f6efe4'];
+const KEY='palacio-memoria-v1';
+const hot=window.claude?.hot;
+
+/* ---------- escena ---------- */
+const canvas=$('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog('#e3a68e',28,120);
+const camera=new THREE.PerspectiveCamera(70,1,.1,400);
+camera.rotation.order='YXZ';
+
+{ // cielo con degradado
+  const g=new THREE.SphereGeometry(220,32,16),top=new THREE.Color('#1f2a63'),mid=new THREE.Color('#7b69a8'),hor=new THREE.Color('#f3b28d'),col=[];
+  const pos=g.attributes.position;
+  for(let i=0;i<pos.count;i++){const y=pos.getY(i)/220,c=new THREE.Color();
+    if(y<0)c.copy(hor);else if(y<.25)c.copy(hor).lerp(mid,y/.25);else c.copy(mid).lerp(top,Math.min(1,(y-.25)/.6));
+    col.push(c.r,c.g,c.b)}
+  g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+  scene.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide,fog:false})));
+  const sun=new THREE.Mesh(new THREE.SphereGeometry(9,24,16),new THREE.MeshBasicMaterial({color:'#ffe2b8',fog:false}));
+  sun.position.set(-150,22,-110);scene.add(sun);
+}
+scene.add(new THREE.HemisphereLight('#ffe0c8','#4b5a3c',.8));
+const dl=new THREE.DirectionalLight('#ffcfa0',.75);dl.position.set(-60,40,-40);scene.add(dl);
+
+const mats={};
+const mat=(c,e)=>mats[c+(e||'')]||(mats[c+(e||'')]=new THREE.MeshLambertMaterial(e?{color:c,emissive:c,emissiveIntensity:e}:{color:c}));
+const cols=[]; // colisionadores AABB
+function box(w,h,d,m,x,y,z,collide){
+  const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),typeof m==='string'?mat(m):m);
+  o.position.set(x,y,z);scene.add(o);
+  if(collide)cols.push({x0:x-w/2,x1:x+w/2,z0:z-d/2,z1:z+d/2});
+  return o;
+}
+function cyl(r0,r1,h,c,x,y,z,seg=14){const o=new THREE.Mesh(new THREE.CylinderGeometry(r0,r1,h,seg),mat(c));o.position.set(x,y,z);scene.add(o);return o}
+
+/* suelo */
+{const g=new THREE.Mesh(new THREE.PlaneGeometry(400,400),mat('#6d8a52'));g.rotation.x=-Math.PI/2;scene.add(g);
+ const pl=new THREE.Mesh(new THREE.CircleGeometry(11,48),mat('#d8c6a8'));pl.rotation.x=-Math.PI/2;pl.position.y=.03;scene.add(pl);
+ const ring=new THREE.Mesh(new THREE.RingGeometry(10.6,11,48),mat('#b49c7c'));ring.rotation.x=-Math.PI/2;ring.position.y=.035;scene.add(ring);}
+
+/* etiquetas */
+function label(lines,o={}){
+  const font=o.font||'600 40px Inter, sans-serif',pad=22,c=document.createElement('canvas'),x=c.getContext('2d');
+  x.font=font;const px=parseInt(font.match(/(\d+)px/)[1]),lh=px*1.25;
+  c.width=Math.ceil(Math.max(...lines.map(l=>x.measureText(l).width))+pad*2);c.height=Math.ceil(lh*lines.length+pad*1.2);
+  const r=Math.min(26,c.height/2);x.fillStyle=o.bg||'rgba(24,19,40,.85)';
+  x.beginPath();x.moveTo(r,0);x.arcTo(c.width,0,c.width,c.height,r);x.arcTo(c.width,c.height,0,c.height,r);x.arcTo(0,c.height,0,0,r);x.arcTo(0,0,c.width,0,r);x.fill();
+  x.font=font;x.fillStyle=o.fg||'#f6efe4';x.textBaseline='middle';x.textAlign='center';
+  lines.forEach((l,i)=>x.fillText(l,c.width/2,pad*.6+lh*(i+.5)));
+  return c;
+}
+function setSprite(sp,cv,H){
+  if(sp.material.map)sp.material.map.dispose();
+  const t=new THREE.CanvasTexture(cv);t.minFilter=THREE.LinearFilter;
+  sp.material.map=t;sp.material.needsUpdate=true;sp.scale.set(H*cv.width/cv.height,H,1);
+}
+const sprite=()=>new THREE.Sprite(new THREE.SpriteMaterial({transparent:true}));
+
+/* ---------- lugares ---------- */
+const PLACES=[
+ {id:'casa',n:'Casa',x:-18,z:-17,w:10,d:8,h:4.5,door:'s',wall:'#ead7c3',roof:'pyr',rc:'#8c3f3a',rug:'#b5523f'},
+ {id:'biblio',n:'Biblioteca',x:0,z:-23,w:14,d:10,h:5.5,door:'s',wall:'#cfd8e6',roof:'flat',rc:'#3e4f6e',rug:'#3e5c8a',portico:1},
+ {id:'templo',n:'Templo',x:18,z:-17,w:10,d:10,h:6,door:'s',wall:'#f1e6cf',roof:'pyr',rc:'#b08a3e',rug:'#a0742c',portico:1},
+ {id:'taller',n:'Taller',x:-23,z:6,w:9,d:9,h:4.5,door:'e',wall:'#e9c3a8',roof:'pyr',rc:'#5b4a3a',rug:'#7a5a3a'},
+ {id:'obs',n:'Observatorio',x:23,z:6,w:10,d:10,h:5,door:'w',wall:'#d8cfe9',roof:'dome',rc:'#5a4d86',rug:'#5a4d86'},
+ {id:'torre',n:'Torre',x:-12,z:24,w:7,d:7,h:9,door:'n',wall:'#c9ddd3',roof:'pyr',rc:'#2f5d55',rug:'#2f6d62'},
+ {id:'cafe',n:'Café',x:12,z:24,w:10,d:8,h:4.5,door:'n',wall:'#f3c9bd',roof:'pyr',rc:'#9b3d4d',rug:'#b84a5e'}
+];
+const OUT={n:[0,-1],s:[0,1],e:[1,0],w:[-1,0]};
+const T=.3,DW=2.4,DH=3.2;
+const LOCI=[],PATHS=[];
+
+function seg(hz,f,a0,a1,y0,y1,m){const L=a1-a0,c=(a0+a1)/2,H=y1-y0;hz?box(L,H,T,m,c,y0+H/2,f,y0<1):box(T,H,L,m,f,y0+H/2,c,y0<1)}
+
+function addLocus(place,k,x,z,nx,nz,o={}){
+  const g=new THREE.Group(),yb=o.yb||0;
+  const ped=new THREE.Mesh(new THREE.CylinderGeometry(.26,.34,1,14),mat(o.ped||'#ece4d8'));ped.position.y=yb+.5;g.add(ped);
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.08,14),mat('#bfb3a3'));cap.position.y=yb+1.04;g.add(cap);
+  const orb=new THREE.Mesh(new THREE.SphereGeometry(.2,20,14),new THREE.MeshLambertMaterial({color:'#6a6680'}));orb.position.y=yb+1.3;g.add(orb);
+  const lab=sprite();lab.position.y=yb+1.95;g.add(lab);
+  g.position.set(x,0,z);scene.add(g);
+  if(!o.nocol)cols.push({x0:x-.36,x1:x+.36,z0:z-.36,z1:z+.36});
+  const L={id:place+'-'+k,place,k,x,z,nx,nz,sd:o.sd||1.9,orb,lab,oy:yb+1.3,i:LOCI.length};
+  LOCI.push(L);return L;
+}
+
+for(const p of PLACES){
+  const {x,z,w,d,h}=p,wm=mat(p.wall);
+  const [ox,oz]=OUT[p.door],F=[-ox,-oz],R=[-F[1],F[0]];
+  const ns=p.door==='n'||p.door==='s',a=ns?w/2:d/2,b=ns?d/2:w/2;
+  p.toW=(u,v)=>[x+u*R[0]+v*F[0],z+u*R[1]+v*F[1]];
+  p.doorPt=p.toW(0,-b);p.F=F;p.a=a;p.b=b;
+  // muros
+  const sides={n:[1,z-d/2,x-w/2-T/2,x+w/2+T/2],s:[1,z+d/2,x-w/2-T/2,x+w/2+T/2],w:[0,x-w/2,z-d/2,z+d/2],e:[0,x+w/2,z-d/2,z+d/2]};
+  for(const k in sides){const [hz,f,a0,a1]=sides[k],c=(a0+a1)/2;
+    if(k===p.door){seg(hz,f,a0,c-DW/2,0,h,wm);seg(hz,f,c+DW/2,a1,0,h,wm);seg(hz,f,c-DW/2,c+DW/2,DH,h,wm);
+      // marco de la puerta
+      const [dx,dz]=OUT[k],fx=hz?c:f+dx*.18,fz=hz?f+dz*.18:c;
+      box(hz?DW+.5:.1,.35,hz?.1:DW+.5,p.rc,fx,DH+.17,fz);
+    } else { // muro entero con ventanas iluminadas
+      seg(hz,f,a0,a1,0,h,wm);
+      const [dx,dz]=OUT[k];
+      for(const t of [.28,.72]){const pos=a0+(a1-a0)*t;
+        box(hz?1.1:.06,1.3,hz?.06:1.1,mat('#ffd59a',.85),hz?pos:f+dx*(T/2+.03),2.2,hz?f+dz*(T/2+.03):pos);
+        box(hz?1.1:.06,1.3,hz?.06:1.1,mat('#ffd59a',.5),hz?pos:f-dx*(T/2+.03),2.2,hz?f-dz*(T/2+.03):pos);}
+    }}
+  // suelo, alfombra y techo
+  box(w,.06,d,'#8a5a3c',x,.04,z);
+  box(w*.55,.02,d*.55,p.rug,x,.08,z);
+  box(w+T,.25,d+T,'#efe6da',x,h+.12,z);
+  // tejado
+  if(p.roof==='pyr'){const g=new THREE.ConeGeometry(1,Math.min(w,d)*.45,4);g.rotateY(Math.PI/4);
+    const m=new THREE.Mesh(g,mat(p.rc)),rh=Math.min(w,d)*.45;m.scale.set((w/2+.5)/.7071,1,(d/2+.5)/.7071);m.position.set(x,h+.25+rh/2,z);scene.add(m)}
+  else if(p.roof==='flat'){box(w+.8,.5,d+.8,p.rc,x,h+.5,z);box(w+.2,.4,d+.2,p.wall,x,h+.95,z)}
+  else {box(w+.6,.4,d+.6,p.rc,x,h+.45,z);const m=new THREE.Mesh(new THREE.SphereGeometry(Math.min(w,d)*.42,28,14,0,Math.PI*2,0,Math.PI/2),mat('#e9e3f2'));m.position.set(x,h+.6,z);scene.add(m)}
+  // pórtico con columnas
+  if(p.portico){for(const u of [-2.1,2.1,-(a-.6),a-.6]){const [cx,cz]=p.toW(u,-b-1.6);cyl(.25,.3,h,'#f4ede2',cx,h/2,cz);cols.push({x0:cx-.3,x1:cx+.3,z0:cz-.3,z1:cz+.3})}
+    const [px,pz]=p.toW(0,-b-.9);box(ns?2*a+.6:2,.4,ns?2:2*a+.6,p.rc,px,h+.2,pz)}
+  // luz interior cálida
+  const li=new THREE.PointLight('#ffcf94',1.3,Math.max(w,d)*1.5);li.position.set(x,h-.7,z);scene.add(li);
+  // letrero
+  p.sign=sprite();const [sx,sz]=p.toW(0,-b-.35);p.sign.position.set(sx,DH+.95,sz);scene.add(p.sign);
+  // pedestales: pared izquierda, fondo, pared derecha
+  const I=.9;let k=1;
+  for(let i=0;i<2;i++){const v=-b+2*b*(i+1)/3,[lx,lz]=p.toW(-a+I,v);addLocus(p.id,k++,lx,lz,R[0],R[1])}
+  for(let i=0;i<3;i++){const u=-a+2*a*(i+1)/4,[lx,lz]=p.toW(u,b-I);addLocus(p.id,k++,lx,lz,-F[0],-F[1])}
+  for(let i=1;i>=0;i--){const v=-b+2*b*(i+1)/3,[lx,lz]=p.toW(a-I,v);addLocus(p.id,k++,lx,lz,-R[0],-R[1])}
+  // camino desde la plaza
+  const [ex,ez]=p.doorPt,len=Math.hypot(ex,ez),ang=Math.atan2(ex,ez);
+  const s=new THREE.Mesh(new THREE.BoxGeometry(2.4,.02,len),mat('#cdb796'));s.position.set(ex/2,.02,ez/2);s.rotation.y=ang;scene.add(s);
+  PATHS.push([0,0,ex,ez]);
+}
+
+/* plaza: fuente y obeliscos */
+const PLAZA={id:'plaza',n:'Plaza'};
+cyl(2.4,2.6,.6,'#cfc2ad',0,.3,0,32);
+{const wtr=new THREE.Mesh(new THREE.CylinderGeometry(2.1,2.1,.05,32),new THREE.MeshLambertMaterial({color:'#6fb3c9',emissive:'#2a6f88',emissiveIntensity:.35}));wtr.position.y=.58;scene.add(wtr)}
+cols.push({x0:-2.5,x1:2.5,z0:-2.5,z1:2.5});
+addLocus('plaza',1,0,0,0,1,{yb:.55,sd:4,nocol:1,ped:'#d9cfbf'});
+[[-9,0],[-6,-8],[6,-8],[9,0],[0,9]].forEach(([x,z],i)=>{const r=Math.hypot(x,z);addLocus('plaza',i+2,x,z,-x/r,-z/r,{ped:'#d9cfbf'})});
+// faroles
+for(let i=0;i<10;i++){const t=i/10*Math.PI*2+.3,x=Math.cos(t)*11.6,z=Math.sin(t)*11.6;
+  const near=PATHS.some(([,,ex,ez])=>{const l=Math.hypot(ex,ez);return Math.abs(x*ez/l-z*ex/l)<2&&(x*ex+z*ez)>0});
+  if(near)continue;cyl(.07,.09,3,'#3a3346',x,1.5,z,8);
+  const bl=new THREE.Mesh(new THREE.SphereGeometry(.22,12,10),mat('#ffe1a8',1));bl.position.set(x,3.1,z);scene.add(bl)}
+
+/* árboles */
+{let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+ const trunk=new THREE.CylinderGeometry(.18,.25,1.6,8),crown=new THREE.ConeGeometry(1.4,3.4,9),ball=new THREE.SphereGeometry(1.5,12,10);
+ const greens=['#3f6b3c','#4d7a44','#5b8a4a','#36603a'];
+ for(let n=0;n<240&&scene.children.length<900;n++){
+  const x=rnd()*96-48,z=rnd()*96-48;
+  if(Math.hypot(x,z)<14)continue;
+  if(PLACES.some(p=>Math.abs(x-p.x)<p.w/2+3.5&&Math.abs(z-p.z)<p.d/2+3.5))continue;
+  if(PATHS.some(([,,ex,ez])=>{const l=Math.hypot(ex,ez),t=Math.max(0,Math.min(1,(x*ex+z*ez)/(l*l)));return Math.hypot(x-ex*t,z-ez*t)<3}))continue;
+  const sc=.8+rnd()*.7,tr=new THREE.Mesh(trunk,mat('#6b4a32'));tr.position.set(x,.8*sc,z);tr.scale.setScalar(sc);scene.add(tr);
+  const cr=new THREE.Mesh(rnd()<.6?crown:ball,mat(greens[Math.floor(rnd()*4)]));cr.position.set(x,(1.6+1.5)*sc,z);cr.scale.setScalar(sc);scene.add(cr);
+  cols.push({x0:x-.3,x1:x+.3,z0:z-.3,z1:z+.3});
+ }}
+
+/* ---------- estado ---------- */
+let S={loci:{},names:{},hide:false};
+const P={x:0,z:15,yaw:0,pitch:-.05};
+const pname=id=>id==='plaza'?(S.names.plaza||'Plaza'):(S.names[id]||PLACES.find(p=>p.id===id).n);
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({loci:S.loci,names:S.names,hide:S.hide}))}catch(e){}}
+function snapshot(){return {loci:S.loci,names:S.names,hide:S.hide,pos:{...P}}}
+hot?.snapshot(snapshot);
+
+function drawLocus(L){
+  const m=S.loci[L.id];let txt='#'+L.k;
+  if(m)txt+=' · '+(S.hide?'?':trunc(m.t||'Sin título',26));
+  setSprite(L.lab,label([txt],m?{}:{fg:'#d6cfe2',bg:'rgba(24,19,40,.5)'}),m?.4:.28);
+  const o=L.orb.material;o.color.set(m?m.c:'#6a6680');o.emissive.set(m?m.c:'#000000');o.emissiveIntensity=m?.6:0;
+}
+function drawSigns(){for(const p of PLACES)setSprite(p.sign,label([pname(p.id)],{font:'60px Marcellus, serif'}),.62)}
+function drawAll(){LOCI.forEach(drawLocus);drawSigns();$('hide').setAttribute('aria-pressed',S.hide)}
+
+function placeAt(x,z){
+  for(const p of PLACES)if(Math.abs(x-p.x)<p.w/2&&Math.abs(z-p.z)<p.d/2)return p.id;
+  return Math.hypot(x,z)<11.5?'plaza':'';
+}
+
+/* ---------- entrada ---------- */
+const keys={};let locked=false,drag=false,jx=0,jy=0;
+const busy=()=>!$('ed').hidden||!$('io').hidden||!$('intro').hidden;
+addEventListener('keydown',e=>{
+  if(e.target.matches('input,textarea')){if(e.key==='Escape')e.target.blur();return}
+  if(e.key==='Escape'){if(!$('ed').hidden)closeEd();else if(!$('io').hidden)$('io').hidden=true;else if(!$('panel').hidden)$('panel').hidden=true;return}
+  if(busy())return;
+  const k=e.key.toLowerCase();keys[k]=true;
+  if(k==='e')interact();else if(k==='m')togglePanel();else if(k==='n')tour(1);else if(k==='b')tour(-1);else if(k==='h')toggleHide();
+  if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();
+});
+addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
+addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
+
+function look(dx,dy,s){P.yaw-=dx*s;P.pitch=Math.max(-1.4,Math.min(1.4,P.pitch-dy*s));anim=null}
+canvas.addEventListener('mousedown',e=>{drag=true;canvas.focus()});
+addEventListener('mouseup',()=>drag=false);
+addEventListener('mousemove',e=>{if(locked||(drag&&e.buttons))look(e.movementX,e.movementY,.0025)});
+canvas.addEventListener('click',()=>{
+  if(locked){interact();return}
+  try{const r=canvas.requestPointerLock&&canvas.requestPointerLock();r&&r.catch&&r.catch(()=>{})}catch(e){}
+});
+document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===canvas});
+function unlock(){try{document.exitPointerLock&&document.exitPointerLock()}catch(e){}}
+
+// táctil: izquierda camina, derecha mira
+const touches={};
+canvas.addEventListener('touchstart',e=>{for(const t of e.changedTouches)touches[t.identifier]={x:t.clientX,y:t.clientY,lx:t.clientX,ly:t.clientY,move:t.clientX<innerWidth/2};e.preventDefault()},{passive:false});
+canvas.addEventListener('touchmove',e=>{for(const t of e.changedTouches){const o=touches[t.identifier];if(!o)continue;
+  if(o.move){jx=Math.max(-1,Math.min(1,(t.clientX-o.x)/55));jy=Math.max(-1,Math.min(1,(t.clientY-o.y)/55))}
+  else look(t.clientX-o.lx,t.clientY-o.ly,.005);o.lx=t.clientX;o.ly=t.clientY}e.preventDefault()},{passive:false});
+const tend=e=>{for(const t of e.changedTouches){const o=touches[t.identifier];if(o&&o.move){jx=0;jy=0}delete touches[t.identifier]}};
+canvas.addEventListener('touchend',tend);canvas.addEventListener('touchcancel',tend);
+
+/* ---------- movimiento ---------- */
+const RAD=.35,LIM=47;
+function blocked(x,z){if(Math.abs(x)>LIM||Math.abs(z)>LIM)return true;for(const c of cols)if(x>c.x0-RAD&&x<c.x1+RAD&&z>c.z0-RAD&&z<c.z1+RAD)return true;return false}
+let anim=null;
+function goTo(L){
+  const tx=L.x+L.nx*L.sd,tz=L.z+L.nz*L.sd,ty=Math.atan2(-(L.x-tx),-(L.z-tz));
+  let dy=ty-P.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));
+  const fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  anim={f:{...P},t:{x:tx,z:tz,yaw:P.yaw+dy,pitch:-.12},k:fast?1:0};last=L.i;
+}
+
+/* ---------- interacción ---------- */
+let target=null,last=-1;
+function findTarget(){
+  const here=placeAt(P.x,P.z)||'plaza',fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);let best=null,bd=1e9;
+  for(const L of LOCI){if(L.place!==here)continue;
+    const dx=L.x-P.x,dz=L.z-P.z,d=Math.hypot(dx,dz);if(d>L.sd+1.6)continue;
+    if((dx*fx+dz*fz)/d<.75)continue;if(d<bd){bd=d;best=L}}
+  return best;
+}
+function showCard(){
+  const c=$('card');if(!target||busy()||!$('panel').hidden&&innerWidth<700){c.hidden=true;return}
+  const m=S.loci[target.id],head=`${esc(pname(target.place))} · pedestal ${target.k}`,tch=matchMedia('(pointer:coarse)').matches;
+  const act=tch?'Toca':'E o clic';
+  c.innerHTML=m?`<small>${head}</small><b>${S.hide?'¿Qué guardaste aquí?':esc(m.t||'Sin título')}</b>${!S.hide&&m.n?`<p>${esc(m.n)}</p>`:''}<div class="hint">${act} para ${S.hide?'revelar y editar':'editar'}</div>`
+    :`<small>${head}</small><b>Pedestal vacío</b><div class="hint">${act} para guardar un recuerdo</div>`;
+  c.hidden=false;
+}
+let cardKey='';
+function interact(){if(target){last=target.i;openEd(target)}}
+$('card').addEventListener('click',interact);
+
+/* editor */
+let edL=null,edC=COLORS[0];
+$('sw').innerHTML=COLORS.map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="Color ${c}"></button>`).join('');
+$('sw').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)setC(b.dataset.c)});
+function setC(c){edC=c;for(const b of $('sw').children)b.setAttribute('aria-pressed',b.dataset.c===c)}
+function openEd(L){
+  edL=L;const m=S.loci[L.id];unlock();for(const k in keys)keys[k]=false;
+  $('ed-s').textContent=`${pname(L.place)} · pedestal ${L.k}`;$('ed-h').textContent=m?'Editar recuerdo':'Nuevo recuerdo';
+  $('ed-t').value=m?m.t:'';$('ed-n').value=m?m.n:'';setC(m?m.c:COLORS[(L.i)%COLORS.length]);$('ed-del').hidden=!m;
+  $('ed').hidden=false;setTimeout(()=>$('ed-t').focus(),30);
+}
+function closeEd(){$('ed').hidden=true;edL=null;canvas.focus()}
+$('edf').addEventListener('submit',e=>{e.preventDefault();if(!edL)return;
+  const t=$('ed-t').value.trim(),n=$('ed-n').value.trim();
+  if(!t&&!n)delete S.loci[edL.id];else S.loci[edL.id]={t,n,c:edC,at:Date.now()};
+  drawLocus(edL);persist();renderPanel();toast(t||n?'Recuerdo guardado':'Pedestal vacío');closeEd()});
+$('ed-del').addEventListener('click',()=>{if(!edL)return;delete S.loci[edL.id];drawLocus(edL);persist();renderPanel();toast('Recuerdo borrado');closeEd()});
+$('ed-x').addEventListener('click',closeEd);
+$('ed').addEventListener('mousedown',e=>{if(e.target===$('ed'))closeEd()});
+
+/* recorrido y práctica */
+function tour(dir){
+  const filled=LOCI.filter(L=>S.loci[L.id]);
+  if(!filled.length){toast('Aún no hay recuerdos guardados');return}
+  let L;
+  if(dir>0)L=filled.find(l=>l.i>last)||filled[0];
+  else L=[...filled].reverse().find(l=>l.i<last)||filled[filled.length-1];
+  goTo(L);toast(`${filled.indexOf(L)+1} de ${filled.length} · ${pname(L.place)}`);
+}
+$('next').addEventListener('click',()=>tour(1));
+$('prev').addEventListener('click',()=>tour(-1));
+function toggleHide(){S.hide=!S.hide;drawAll();persist();toast(S.hide?'Modo práctica: textos ocultos':'Textos visibles')}
+$('hide').addEventListener('click',toggleHide);
+
+/* panel */
+function togglePanel(){$('panel').hidden=!$('panel').hidden;if(!$('panel').hidden){unlock();renderPanel()}}
+$('open').addEventListener('click',togglePanel);
+$('pclose').addEventListener('click',togglePanel);
+$('q').addEventListener('input',renderPanel);
+function renderPanel(){
+  if($('panel').hidden)return;
+  const q=$('q').value.trim().toLowerCase(),groups=[PLAZA,...PLACES];
+  const html=groups.map(g=>{
+    const ls=LOCI.filter(L=>L.place===g.id),full=ls.filter(L=>S.loci[L.id]).length;
+    const rows=ls.filter(L=>{if(!q)return true;const m=S.loci[L.id];return m&&(m.t+' '+m.n).toLowerCase().includes(q)}).map(L=>{const m=S.loci[L.id];
+      return `<button class="row" data-go="${L.i}"><span class="dot" style="${m?`background:${m.c};border-color:${m.c}`:''}"></span><b>${L.k}</b><span class="t">${m?esc(S.hide?'?':(m.t||'Sin título')):'<i>vacío</i>'}</span></button>`}).join('');
+    if(q&&!rows)return '';
+    return `<div class="ph"><input data-nm="${g.id}" value="${esc(pname(g.id))}" aria-label="Nombre del lugar"><span>${full} / ${ls.length}</span></div>${rows}`;
+  }).join('');
+  $('list').innerHTML=html||'<div class="empty">Ningún recuerdo coincide con la búsqueda.</div>';
+}
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;goTo(LOCI[+b.dataset.go]);if(innerWidth<700)$('panel').hidden=true});
+$('list').addEventListener('change',e=>{const id=e.target.dataset.nm;if(!id)return;const v=e.target.value.trim();
+  if(v)S.names[id]=v;else delete S.names[id];drawSigns();persist();renderPanel()});
+addEventListener('claude:export',e=>e.detail.setRows('#list',LOCI.filter(L=>S.loci[L.id]).map(L=>({Lugar:pname(L.place),Pedestal:L.k,'Título':S.loci[L.id].t,Notas:S.loci[L.id].n}))));
+
+/* copia de seguridad */
+$('exp').addEventListener('click',()=>{$('io-t').value=JSON.stringify({app:'palacio-memoria',v:1,loci:S.loci,names:S.names},null,1);$('io-msg').textContent='';$('io-wipe').textContent='Borrar todo';$('io').hidden=false});
+$('io-x').addEventListener('click',()=>$('io').hidden=true);
+$('io-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('io-t').value);$('io-msg').textContent='Copiado al portapapeles.'}catch(e){$('io-t').select();$('io-msg').textContent='No se pudo copiar automáticamente: el texto está seleccionado, cópialo con Ctrl+C.'}});
+$('io-imp').addEventListener('click',()=>{try{const d=JSON.parse($('io-t').value);if(!d||typeof d.loci!=='object')throw 0;
+  const ok={};for(const L of LOCI){const m=d.loci[L.id];if(m&&typeof m==='object')ok[L.id]={t:String(m.t||'').slice(0,80),n:String(m.n||''),c:COLORS.includes(m.c)?m.c:COLORS[0],at:+m.at||Date.now()}}
+  S.loci=ok;S.names={};if(d.names&&typeof d.names==='object')for(const k in d.names)if(typeof d.names[k]==='string')S.names[k]=d.names[k].slice(0,40);
+  drawAll();persist();renderPanel();$('io-msg').textContent=`Importados ${Object.keys(ok).length} recuerdos.`}catch(e){$('io-msg').textContent='Ese texto no es una copia de seguridad válida.'}});
+$('io-wipe').addEventListener('click',e=>{const b=e.target;if(b.textContent!=='¿Seguro? Pulsa otra vez'){b.textContent='¿Seguro? Pulsa otra vez';return}
+  S.loci={};drawAll();persist();renderPanel();b.textContent='Borrar todo';$('io-msg').textContent='Se borraron todos los recuerdos.'});
+
+let tt;function toast(s){const t=$('toast');t.textContent=s;t.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>t.style.opacity=0,1800)}
+
+$('enter').addEventListener('click',()=>{$('intro').hidden=true;canvas.focus();
+  if(!matchMedia('(pointer:coarse)').matches){try{const r=canvas.requestPointerLock&&canvas.requestPointerLock();r&&r.catch&&r.catch(()=>{})}catch(e){}}});
+
+/* ---------- minimapa ---------- */
+const mc=$('map').getContext('2d');
+function drawMap(){
+  const W=320,s=W/100,X=x=>W/2+x*s,Z=z=>W/2+z*s;
+  mc.clearRect(0,0,W,W);mc.fillStyle='#4f6a3d';mc.beginPath();mc.roundRect?mc.roundRect(8,8,W-16,W-16,20):mc.rect(8,8,W-16,W-16);mc.fill();
+  mc.strokeStyle='#cdb796';mc.lineWidth=2.4*s;for(const [,,ex,ez] of PATHS){mc.beginPath();mc.moveTo(X(0),Z(0));mc.lineTo(X(ex),Z(ez));mc.stroke()}
+  mc.fillStyle='#d8c6a8';mc.beginPath();mc.arc(X(0),Z(0),11*s,0,7);mc.fill();
+  for(const p of PLACES){mc.fillStyle=p.rc;mc.fillRect(X(p.x-p.w/2),Z(p.z-p.d/2),p.w*s,p.d*s)}
+  for(const L of LOCI){const m=S.loci[L.id];if(!m)continue;mc.fillStyle=m.c;mc.beginPath();mc.arc(X(L.x),Z(L.z),4,0,7);mc.fill()}
+  mc.save();mc.translate(X(P.x),Z(P.z));mc.rotate(-P.yaw);mc.fillStyle='#fff';mc.strokeStyle='#1d1226';mc.lineWidth=3;
+  mc.beginPath();mc.moveTo(0,-14);mc.lineTo(9,10);mc.lineTo(0,5);mc.lineTo(-9,10);mc.closePath();mc.stroke();mc.fill();mc.restore();
+}
+
+/* ---------- bucle ---------- */
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+let prev=performance.now(),time=0,lastPlace='',snapT=0;
+function frame(now){
+  const dt=Math.min(.05,(now-prev)/1000);prev=now;time+=dt;
+  if(anim){anim.k=Math.min(1,anim.k+dt/.9);const e=anim.k<.5?2*anim.k*anim.k:1-(-2*anim.k+2)**2/2;
+    for(const k of ['x','z','yaw','pitch'])P[k]=anim.f[k]+(anim.t[k]-anim.f[k])*e;if(anim.k>=1)anim=null}
+  else if(!busy()){
+    let mf=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-jy,ms=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+jx;
+    const l=Math.hypot(mf,ms);if(l>1){mf/=l;ms/=l}
+    if(l>.01){const sp=(keys.shift?7.5:4.2)*dt,fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),rx=Math.cos(P.yaw),rz=-Math.sin(P.yaw);
+      const dx=(fx*mf+rx*ms)*sp,dz=(fz*mf+rz*ms)*sp;
+      if(!blocked(P.x+dx,P.z))P.x+=dx;if(!blocked(P.x,P.z+dz))P.z+=dz;}
+  }
+  camera.position.set(P.x,1.65,P.z);camera.rotation.set(P.pitch,P.yaw,0);
+  for(const L of LOCI)if(S.loci[L.id])L.orb.position.y=L.oy+Math.sin(time*2+L.i)*.05;
+  const here=placeAt(P.x,P.z),pn=here?pname(here):'Afueras';
+  if(pn!==lastPlace){$('place').textContent=pn;lastPlace=pn}
+  target=findTarget();
+  const ck=(target?target.id:'')+'|'+(target&&JSON.stringify(S.loci[target.id]))+S.hide+busy()+$('panel').hidden;
+  if(ck!==cardKey){cardKey=ck;showCard()}
+  drawMap();
+  renderer.render(scene,camera);
+  requestAnimationFrame(frame);
+}
+
+function start(d){
+  let src=d&&d.loci?d:null;
+  if(!src)try{src=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  if(src){S.loci=src.loci||{};S.names=src.names||{};S.hide=!!src.hide}
+  if(d&&d.pos){Object.assign(P,d.pos);$('intro').hidden=true}
+  drawAll();
+  document.fonts&&document.fonts.ready.then(drawAll);
+  requestAnimationFrame(frame);
+}
+hot&&hot.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
