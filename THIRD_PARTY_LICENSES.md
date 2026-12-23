@@ -106,7 +106,3 @@ Additional notes:
 - [baney75/hildegard](https://github.com/baney75/hildegard) (AGPL-3.0): its anti-slop catalogue and generate-critique-revise loop informed which failure categories the still-qa checklist covers. The checklist wording is original.
 - [KantLex/NovaField](https://github.com/KantLex/NovaField) (AGPL-3.0): its shot-QC check list and director skills informed shot-qc and video-director; shot_qc.py is an independent implementation.
 - GPL-3.0, AGPL-3.0 and unlicensed hackathon submissions listed under Credits in the README were studied for ideas only.
-
-## frontend-design
-
-Copied from [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/frontend-design); licence in `.claude/skills/frontend-design/LICENSE.txt`.
